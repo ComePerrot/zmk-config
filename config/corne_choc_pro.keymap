@@ -35,6 +35,35 @@
             #binding-cells = <2>;
             tapping-term-ms = <200>;
         };
+
+        gui_lt: gui_lt {
+            compatible = "zmk,behavior-hold-tap";
+            label = "GUI_LT";
+            bindings = <&lm_gui>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            flavor = "balanced";
+        };
+    };
+
+    macros {
+        // Layer (parameter) + left GUI for as long as the key is held
+        lm_gui: lm_gui {
+            compatible = "zmk,behavior-macro-one-param";
+            #binding-cells = <1>;
+            wait-ms = <0>;
+            tap-ms = <0>;
+            bindings
+                = <&macro_param_1to1>
+                , <&macro_press &mo MACRO_PLACEHOLDER>
+                , <&macro_press &kp LGUI>
+                , <&macro_pause_for_release>
+                , <&macro_release &kp LGUI>
+                , <&macro_param_1to1>
+                , <&macro_release &mo MACRO_PLACEHOLDER>
+                ;
+        };
     };
 
     keymap {
@@ -46,12 +75,12 @@
             // |  TAB |  Q  |  W  |  E  |  R  |  T  |       |       |  Y  |  U  |  I  |  O  |  P  | CAPS |
             // |  ESC |  A  |  S  |  D  |  F  |  G  |       |       |  H  |  J  |  K  |  L  |  ;  |  ALT |
             // | SHFT |  Z  |  X  |  C  |  V  |  B  |               |  N  |  M  |  ,  |  .  |  /  | SHFT |
-            //                    | CTRL| SPC | GUI/ENT|           | DEL | BSPC| ALTG| 
+            //                    | CTRL| SPC | GUI/ENT|    | GUI/NAV/DEL | BSPC| ALTG| 
             bindings = <
-                &kp TAB   &kp Q &kp W &kp E &kp R &kp T &none  &none &kp Y &kp U &kp I     &kp O    &kp P    &kp CAPS_LOCK
+                &kp TAB   &kp Q &kp W &kp E &kp R &kp T &none  &none &kp Y &kp U &kp I     &kp O    &kp P    &kp CAPSLOCK
               &lt 3 ESC   &kp A &kp S &kp D &kp F &kp G &none  &none &kp H &kp J &kp K     &kp L    &kp SEMI &alt_colon LEFT_ALT 0
                 &kp LSHFT &kp Z &kp X &kp C &kp V &kp B              &kp N &kp M &kp COMMA &kp DOT  &kp FSLH &kp RSHFT
-                            &kp LCTRL &lt 1 SPACE &mt MOD_LGUI RET   &kp DEL &lt 2 BSPC &kp RALT 
+                            &kp LCTRL &lt 1 SPACE &mt LGUI RET       &gui_lt 2 DEL &lt 2 BSPC &kp RALT 
             >;
             sensor-bindings = <&inc_dec_kp C_VOL_DN C_VOL_UP &inc_dec_kp PG_UP PG_DN &inc_dec_kp C_PREV C_NEXT &inc_dec_kp C_VOL_DN C_VOL_UP>;
         };
